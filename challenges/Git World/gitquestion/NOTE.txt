@@ -1,0 +1,1 @@
+Note: this folder was the .git directory of the challenge repo (renamed to dotgit so it can be stored in this repo).

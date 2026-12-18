@@ -1,0 +1,34 @@
+===DYnasty file===
+challenges/DYnasty_chal/DYnasty: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=ac2221f0b27e8b234f1ffad9b01bda72c6f44f54, for GNU/Linux 3.2.0, not stripped
+===DYnasty strings===
+.shstrtab
+.note.gnu.build-id
+.interp
+.gnu.hash
+.dynsym
+.dynstr
+.gnu.version
+.gnu.version_r
+.rela.dyn
+.rela.plt
+.init
+.plt.got
+.text
+.fini
+.rodata
+.eh_frame_hdr
+.eh_frame
+.note.gnu.property
+.note.ABI-tag
+.init_array
+.fini_array
+.dynamic
+.data
+.bss
+.comment
+===Quorum csv===
+    1081 challenges/Quorum/shares_meera.csv
+    1081 challenges/Quorum/shares_kabir.csv
+    2162 total
+===Laggy start===
+{"deal":"TOSILJZLTZOISJSLIJTOZSITOZLJTIOLJZSZSTOJIL","max_actions":64,"max_windows":15,"scores":[3572494591344986,3210435229403655,365840575246324,3399817198106707],"target_lines":50,"token":"eddee3e98ab4e98a9a6a27c14d545180.1797611873009.6e54d5a77d191b26eb4639f691243affd4c3cdb7b68879e36978581be5da975e","window_ms":2000}

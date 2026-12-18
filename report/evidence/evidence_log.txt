@@ -1,0 +1,54 @@
+===DATE===
+Fri Dec 18 22:07:46 IST 2026
+===WHOAMI===
+itz_sour4v
+===PWD===
+/Users/itz_sour4v/CODING/MyCTFAI/Round-2
+===GIT===
+?? CTF_PROGRESS.md
+?? challenges/
+===FILES===
+challenges/.DS_Store
+challenges/Aetherion/solve_aetherion.py
+challenges/bananino
+challenges/c3_quorum.zip
+challenges/challenge_7_bananino/bananino
+challenges/challenge_7_bananino/solve_bananino.py
+challenges/Constant Time/__pycache__/ctaes.cpython-313.pyc
+challenges/Constant Time/c2_constant_time.zip
+challenges/Constant Time/ctaes.py
+challenges/Constant Time/memo.txt
+challenges/Constant Time/memo.txt.enc
+challenges/Constant Time/solve_ctaes.py
+challenges/Constant Time/vault.txt.enc
+challenges/DYnasty
+challenges/DYnasty_chal/DYnasty
+challenges/DYnasty_chal/solve_dynasty.py
+challenges/ERROR 404!/err
+challenges/ERROR 404!/flag.txt
+challenges/ERROR 404!/solve_err.py
+challenges/Git World/.DS_Store
+challenges/Git World/gitquestion/msg.txt
+challenges/Git World/small_folder.zip
+challenges/Judgment Day/resume.pdf
+challenges/laggy-tetris-dist.tar.gz
+challenges/LaggyTetris/laggy-tetris/Cargo.lock
+challenges/LaggyTetris/laggy-tetris/Cargo.toml
+challenges/LaggyTetris/solve_laggy_tetris.py
+challenges/Maze_puzzle/solve_maze.py
+challenges/Php Login/solve_phplogin.py
+challenges/Quorum/c3_quorum.zip
+challenges/Quorum/quorum.py
+challenges/Quorum/shares_kabir.csv
+challenges/Quorum/shares_meera.csv
+challenges/Quorum/solve_quorum.py
+challenges/Quorum/vault.enc
+challenges/Scan Mania/diskkkk.zip
+challenges/Scan Mania/Pictures/flag
+challenges/Scan Mania/Pictures/window.png
+challenges/Time Capsule/c1_time_capsule.zip
+challenges/Torsion/befunge.py
+challenges/Torsion/README.md
+challenges/Torsion/torsion.bf
+challenges/Torsion/torsion.zip
+challenges/web404/solve_404.py
