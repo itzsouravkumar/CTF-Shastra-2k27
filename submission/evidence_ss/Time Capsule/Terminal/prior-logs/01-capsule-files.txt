@@ -1,0 +1,37 @@
+Run 2026-12-18 15:43:10 UTC
+Time Capsule  |  Run
+Round-2 % cd 'challenges/Time Capsule'
+Time Capsule % unzip -l c1_time_capsule.zip
+Archive:  c1_time_capsule.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      226  12-17-2026 19:39   note.txt
+      160  12-17-2026 19:39   capsule.bin
+      644  12-17-2026 19:35   capsule.py
+---------                     -------
+     1030                     3 files
+Time Capsule % unzip -p c1_time_capsule.zip note.txt
+Sealed the capsule backstage right after the Shaastra closing ceremony -
+28 Nov 2026, the clock on my phone said 11:47 PM. Not opening it till 2036!
+                                                            - Arjun, Chennai
+Time Capsule % unzip -p c1_time_capsule.zip capsule.py | sed -n '8,14p'
+def seal(message: bytes, out: str = "capsule.bin") -> None:
+    moment = time.time_ns() // 1_000_000          # the exact millisecond of sealing
+    key = hashlib.sha256(str(moment).encode()).digest()[:16]
+    iv = os.urandom(16)
+    ct = AES.new(key, AES.MODE_CBC, iv).encrypt(pad(message, 16))
+    open(out, "wb").write(iv + ct)
+
+Time Capsule % 
+
+
+
+
+
+
+
+
+
+
+
+

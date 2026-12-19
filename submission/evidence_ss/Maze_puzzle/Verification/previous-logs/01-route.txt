@@ -1,0 +1,35 @@
+Verification run 2026-12-18 15:40:01 UTC
+Round-2 % cd 'submission/evidence_ss/Maze_puzzle'
+Maze_puzzle % grep -E '^(Safe path|Trap found)' maze_notes.txt
+Trap found (from first solve attempt, path from start): ddssssddwwwwdd -> "You're trapped!"
+Safe path to flag: ddssssddddddssddddssssss
+Maze_puzzle % head -n 1 maze_flag_path.txt | tr -d '\n' | wc -c
+      24
+Maze_puzzle % 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

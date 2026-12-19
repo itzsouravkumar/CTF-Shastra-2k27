@@ -1,0 +1,35 @@
+Verification run 2026-12-18 15:39:22 UTC
+Round-2 % cd 'challenges/Git World/gitquestion'
+gitquestion % git --no-pager log --all -S 'Shaastra{' --oneline -- msg.txt
+a97a1c8 eighth commit
+9033644 seventh commit
+gitquestion % git --no-pager show 9033644:msg.txt; echo
+Hello Participant!
+Welcome to Shaastra CTF 2025!!
+We are glad you are here
+Here is the flag for you: Shaastra{m@
+gitquestion % git --no-pager show 5f1fc36:msg.txt; echo
+Hello Participant!
+Welcome to Shaastra CTF 2025!!
+We are glad you are here
+This Commit helps you find 2nd part of flag
+gitquestion % git --no-pager show -s --format='%h %an %s' 5f1fc36
+5f1fc36 ster_!n fourth commit
+gitquestion % 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

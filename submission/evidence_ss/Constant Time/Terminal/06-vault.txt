@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 15:55:00 UTC
+        continue
+    rows[r], rows[piv] = rows[piv], rows[r]
+    pivot_col[r] = c
+    for i in range(128):
+        if i != r and (rows[i][0] & bit):
+            rows[i][0] ^= rows[r][0]
+            rows[i][1] ^= rows[r][1]
+    r += 1
+print("rank:", r)
+
+sol = [0] * 128
+for i in range(r):
+    sol[pivot_col[i]] = rows[i][1]
+key = bits_to_block(sol)
+print("key:", key.hex())
+❯❯ Constant Time git:(main)sed -n '93,102p' solve_ctaes.py
+# verify against all memo blocks
+rk = expand_key(key)
+ok = all(
+    encrypt_block(memo_padded[i:i+16], rk) == memo_enc[i:i+16]
+    for i in range(0, len(memo_padded), 16)
+)
+print("memo verifies:", ok)
+
+vault = decrypt_ecb(vault_enc, key)
+print(vault.decode())
+❯❯ Constant Time git:(main)python3 -B -E -s solve_ctaes.py
+rank: 128
+key: 76bba2c68c5ad5edb0aa0eef76413e46
+memo verifies: True
+PRIVATE // prize vault release code
+code: Shaastra{no.inverse.no.nonlinearity.no.secret.a6d3}
+do not forward.
+
+❯❯ Constant Time git:(main)
+

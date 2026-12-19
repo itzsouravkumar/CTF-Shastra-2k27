@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 15:53:01 UTC
+❯❯ gitquestion git:(master)ls -a
+.	..	.git	msg.txt
+❯❯ gitquestion git:(master)cat msg.txt; echo
+Hello Participant!
+Welcome to Shaastra CTF 2027!!
+We are glad you are here
+Keep searching for the flag!
+All the Best :)
+
+❯❯ gitquestion git:(master)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 15:54:59 UTC
+
+rhs = xor_bits(block_to_bits(C0), b0)
+❯❯ Constant Time git:(main)sed -n '61,68p' solve_ctaes.py
+# Build augmented matrix rows over GF(2): row i holds (M_i,: , rhs_i)
+rows = []
+for i in range(128):
+    mask = 0
+    for j in range(128):
+        if M_cols[j][i]:
+            mask |= 1 << (127 - j)
+    rows.append([mask, rhs[i]])
+❯❯ Constant Time git:(main)sed -n '70,91p' solve_ctaes.py
+# Gaussian elimination
+r = 0
+pivot_col = [-1] * 128
+for c in range(128):
+    bit = 1 << (127 - c)
+    piv = next((i for i in range(r, 128) if rows[i][0] & bit), None)
+    if piv is None:
+        continue
+    rows[r], rows[piv] = rows[piv], rows[r]
+    pivot_col[r] = c
+    for i in range(128):
+        if i != r and (rows[i][0] & bit):
+            rows[i][0] ^= rows[r][0]
+            rows[i][1] ^= rows[r][1]
+    r += 1
+print("rank:", r)
+
+sol = [0] * 128
+for i in range(r):
+    sol[pivot_col[i]] = rows[i][1]
+key = bits_to_block(sol)
+print("key:", key.hex())
+❯❯ Constant Time git:(main)
+

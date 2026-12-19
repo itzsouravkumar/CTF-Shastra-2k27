@@ -1,0 +1,35 @@
+Verification run 2026-12-18 15:39:35 UTC
+Round-2 % /bin/bash submission/local-checks/capsule-decryption.sh 2>&1 | tail -n 23
+        matches.append((moment, key, unpad(plain, 16)))
+print('Matching timestamps:', len(matches))
+(moment, key, message), = matches
+print('Unix milliseconds:', moment)
+print('Chennai time:', datetime.datetime.fromtimestamp(moment / 1000, zone))
+encoded = subprocess.run(
+    ['openssl', 'enc', '-aes-128-cbc', '-e', '-K', key.hex(), '-iv', iv.hex()],
+    input=message, capture_output=True, check=True
+)
+assert iv + encoded.stdout == original
+print('OpenSSL re-encryption matched all', len(original), 'bytes.')
+print(message.decode())
+PY
+Millisecond range: 1795889820000 to 1795889879999
+Matching timestamps: 1
+Unix milliseconds: 1795889870721
+Chennai time: 2026-11-28 23:47:50.721000+05:30
+OpenSSL re-encryption matched all 160 bytes.
+Dear future me,
+if you are reading this, the capsule worked. the code to claim the prize is
+Shaastra{time.is.not.a.secret.key.2b9f}
+- A
+
+Round-2 % 
+
+
+
+
+
+
+
+
+

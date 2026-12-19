@@ -1,0 +1,35 @@
+Verification run 2026-12-18 15:39:56 UTC
+Round-2 % cd submission/judgment_work/genesis.git
+genesis.git % git remote get-url origin
+https://github.com/Dave-Synthmort/genesis.git
+genesis.git % git --no-pager show HEAD:README.md | head -5
+# Genesis
+
+> Formerly **TECHCOM** (internal codename). Renamed before the public README. Mostly.
+
+A goal-pursuing agent orchestrator: plan, act, reflect, spawn more agents.
+genesis.git % git --no-pager log -3 2412d26 --oneline --name-status
+2412d26 add .env.example and load settings from the environment
+A	.env.example
+M	.gitignore
+55a22ca oops
+D	.env
+7932ddb add local dev config
+A	.env
+A	genesis/settings.py
+genesis.git % git --no-pager show 7932ddb:.env | grep '^# .*key'
+# TECHCOM release key, sealed with genesis.vault.
+# key is the usual (the day it all started).
+genesis.git % git --no-pager show HEAD:genesis/config.py | grep DAY_ZERO
+DAY_ZERO = "1997-08-29T02:14:00"  # reference clock for scheduling experiments
+genesis.git % git --no-pager show HEAD:genesis/vault.py | grep DDMMYYYY
+    """key: a date, DDMMYYYY. (Same one as always. Yes, I know.)"""
+genesis.git % 
+
+
+
+
+
+
+
+

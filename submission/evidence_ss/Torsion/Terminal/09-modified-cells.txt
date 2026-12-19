@@ -1,0 +1,35 @@
+Run (fresh execution) | 2026-12-18 15:59:18 UTC
+❯❯ Torsion git:(main)python3 -B -E -s -q
+>>> import inspect, befunge as bf
+>>> src = open('torsion.bf').read()
+>>> writes = []
+>>> code = inspect.getsource(bf.run)
+>>> code = code.replace('g[yy][xx]=v', 'g[yy][xx]=v; writes.append((xx,yy,v))')
+>>> scope = dict(vars(bf), writes=writes)
+>>> exec(code, scope)
+>>> scope['run'](src, 'A'*32)
+'Nope'
+>>> writes[65:87]
+[(1, 4, 0), (2, 4, 137), (6, 4, 0), (4, 4, 65), (5, 4, 65), (2, 4, 73), (3, 4, 226), (1, 1, 226), (8, 10, 50), (4, 11, 43), (1, 4, 1), (6, 4, 1), (4, 4, 226), (5, 4, 65), (2, 4, 41), (3, 4, 52), (2, 1, 52), (8, 10, 56), (4, 11, 43), (1, 4, 2), (6, 4, 2), (4, 4, 52)]
+>>> len([v for x,y,v in writes if y == 1])
+160
+>>> from collections import Counter
+>>> Counter((x,y) for x,y,v in writes if y > 4)
+Counter({(8, 10): 128, (4, 11): 128})
+>>> grid = bf.load(src)
+>>> [(x,y,chr(grid[y][x]),chr(v)) for x,y,v in writes[:80] if y > 4]
+[(8, 10, '3', '2'), (4, 11, '+', '+')]
+>>> print(*[str(y)+'  '+''.join(chr(n) for n in grid[y][:60]) for y in (9,10,11,12)],sep='\n')
+9  > 14g48*%64p64g39*4++48*%1+1g44p64g1+48*%1+1g54p24g7*24g64v 
+10   v45g44*3g1+1g46p42%+8*9*93+g+6+/2:%3g42%+7*98+/*84g41+*3g< 
+11   >g*+24g+99*5+9*3+9*7+9*1++39*9*8+%34p34g64g1+1p34g9%77*+8v 
+12   v             -+2*9*72g41p41+1g41p+2*914++7*94*2%2g43p*52< 
+>>> exit()
+❯❯ Torsion git:(main)
+
+
+
+
+
+
+

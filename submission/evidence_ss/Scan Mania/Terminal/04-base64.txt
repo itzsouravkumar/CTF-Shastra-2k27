@@ -1,0 +1,36 @@
+Run (fresh execution) | 2026-12-18 15:54:28 UTC
+❯❯ Pictures git:(main)file flag window.png
+flag:       ISO Media, HEIF Image HEVC Main or Main Still Picture Profile
+window.png: ISO Media, HEIF Image HEVC Main or Main Still Picture Profile
+❯❯ Pictures git:(main)magick identify -format '%m  %wx%h\n' flag window.png
+HEIC  4096x3072
+HEIC  3072x4096
+❯❯ Pictures git:(main)magick identify -format '%[EXIF:*]' window.png | grep -E 'OwnerName|Make=|Model=|DateTime='
+exif:CameraOwnerName=Vm14U1MySXlSa2RpUm14VllXdEtjVmxzVmxwTk1WcHlXa2MxYUZJd01UUlVNR2h2WVcxU05rMUVhejA9
+exif:DateTime=2024:12:28 12:28:39
+exif:LensModel=OnePlus 11R 5G back camera 5.59mm f/1.8
+exif:Make=OnePlus
+exif:Model=OnePlus 11R 5G
+❯❯ Pictures git:(main)owner=$(magick identify -format '%[EXIF:CameraOwnerName]' window.png)
+❯❯ Pictures git:(main)owner=$(printf %s "$owner" | base64 -D); echo "$owner"
+VmxSS2IyRkdiRmxVYWtKcVlsVlpNMVpyWkc1aFIwMTRUMGhvYW1SNk1Eaz0=
+❯❯ Pictures git:(main)owner=$(printf %s "$owner" | base64 -D); echo "$owner"
+VlRKb2FGbFlUakJqYlVZM1ZrZG5hR014T0hoamR6MDk=
+❯❯ Pictures git:(main)for n in 3 4 5; do owner=$(printf %s "$owner" | base64 -D); echo "$owner"; done
+VTJoaFlYTjBjbUY3VkdnaGMxOHhjdz09
+U2hhYXN0cmF7VGghc18xcw==
+Shaastra{Th!s_1s
+❯❯ Pictures git:(main)
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 15:53:08 UTC
+We are glad you are here
+Here is the flag for you: Shaastra{m@
+❯❯ gitquestion git:(master)first=$(git show 9033644:msg.txt | awk 'END{print $NF}')
+❯❯ gitquestion git:(master)echo "$first"
+Shaastra{m@
+❯❯ gitquestion git:(master)git --no-pager log --all -S '2nd part' --oneline -- msg.txt
+eb1b126 fifth commit
+5f1fc36 fourth commit
+❯❯ gitquestion git:(master)git --no-pager show 5f1fc36:msg.txt; echo
+Hello Participant!
+Welcome to Shaastra CTF 2025!!
+We are glad you are here
+This Commit helps you find 2nd part of flag
+❯❯ gitquestion git:(master)git --no-pager log --all --format='%h %an' -- msg.txt
+7aa8173 user10
+974315c user9
+a97a1c8 user8
+9033644 user7
+d1f4af4 user6
+eb1b126 user5
+5f1fc36 ster_!n
+d02ffa0 user3
+820ac67 user2
+fa82158 user1
+❯❯ gitquestion git:(master)middle=$(git show -s --format='%an' 5f1fc36)
+❯❯ gitquestion git:(master)echo "$first$middle"
+Shaastra{m@ster_!n
+❯❯ gitquestion git:(master)git diff --name-status master side
+A       flag.txt
+❯❯ gitquestion git:(master)git --no-pager show side:flag.txt; echo
+And here is the last part: _g1t_commit} 
+❯❯ gitquestion git:(master)last=$(git show side:flag.txt | awk 'END{print $NF}')
+❯❯ gitquestion git:(master)printf '%s%s%s\n' "$first" "$middle" "$last"
+Shaastra{m@ster_!n_g1t_commit}
+❯❯ gitquestion git:(master)
+

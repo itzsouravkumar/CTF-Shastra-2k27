@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 15:54:53 UTC
+❯❯ Constant Time git:(main)unzip -l c2_constant_time.zip
+Archive:  c2_constant_time.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      112  11-29-2026 18:49   vault.txt.enc
+     3426  11-29-2026 18:48   ctaes.py
+      176  11-29-2026 18:49   memo.txt.enc
+      172  11-29-2026 18:49   memo.txt
+---------                     -------
+     3886                     4 files
+❯❯ Constant Time git:(main)cat memo.txt; echo
+MEMO // Shaastra infra team // PUBLIC
+All teams: the new constant-time crypto library ships tonight. Old
+table-based builds must be deleted by Sunday. Questions -> #infra.
+
+❯❯ Constant Time git:(main)wc -c memo.txt memo.txt.enc vault.txt.enc
+     172 memo.txt
+     176 memo.txt.enc
+     112 vault.txt.enc
+     460 total
+❯❯ Constant Time git:(main)sed -n '4,9p;19,22p' ctaes.py
+# Changelog (from the commit message):
+#   The S-box lookup table leaked our key through cache timing in the last
+#   audit. This version computes the S-box with pure bit operations instead
+#   of a table, so it runs in constant time. I dropped the GF(2^8) inversion
+#   step too - it was the slow part, and the affine transform alone already
+#   scrambles the bits nicely. Everything else is textbook AES-128.
+
+def sbox(x):
+    # AES affine transform: b ^ rotl(b,1) ^ rotl(b,2) ^ rotl(b,3) ^ rotl(b,4) ^ 0x63
+    return x ^ rotl8(x, 1) ^ rotl8(x, 2) ^ rotl8(x, 3) ^ rotl8(x, 4) ^ 0x63
+❯❯ Constant Time git:(main)
+
+
+
+

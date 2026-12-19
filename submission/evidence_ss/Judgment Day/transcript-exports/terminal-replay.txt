@@ -1,0 +1,67 @@
+Judgment Day | Terminal replay | 2026-12-18 15:21:33 UTC
+Working directory: Round-2/
+
+shasum -a 256 'challenges/Judgment Day/resume.pdf'
+ce94c33ad1503f5d54a62cddc1ef69ecfe7d3601d8ae24e9bc893bb51f315531  challenges/Judgment Day/resume.pdf
+python3 -B - <<'PY'
+import pymupdf, re
+with pymupdf.open('challenges/Judgment Day/resume.pdf') as pdf:
+    page = pdf[0]
+    print(re.search(r'Born \d+ \w+ \d{4}', page.get_text())[0])
+    print(re.search(r'Project [A-Z]+', page.get_text())[0])
+    for link in page.get_links():
+        if link.get('uri', '').startswith('https://github.com/'):
+            print(link['uri'])
+PY
+Born 29 Aug 1997
+Project TECHCOM
+https://github.com/Dave-Synthmort
+https://github.com/Dave-Synthmort/lsm-kv
+https://github.com/Dave-Synthmort/raft-lite
+
+cd submission/judgment_work/genesis.git
+git remote get-url origin
+https://github.com/Dave-Synthmort/genesis.git
+git show HEAD:README.md | grep 'Formerly'
+> Formerly **TECHCOM** (internal codename). Renamed before the public README. Mostly.
+git show HEAD:genesis/config.py | grep 'DAY_ZERO'
+DAY_ZERO = "1997-08-29T02:14:00"  # reference clock for scheduling experiments
+git show HEAD:genesis/vault.py | grep -E 'DDMMYYYY|SALT =|ROUNDS ='
+SALT = b"genesis/techcom"
+ROUNDS = 200_000
+    """key: a date, DDMMYYYY. (Same one as always. Yes, I know.)"""
+# Previously fetched public pull request 1. Use its pinned commit for this replay.
+git log --oneline -3 2412d26 --name-status
+2412d26 add .env.example and load settings from the environment
+A	.env.example
+M	.gitignore
+55a22ca oops
+D	.env
+7932ddb add local dev config
+A	.env
+A	genesis/settings.py
+python3 -B - <<'PY'
+import datetime, hashlib, hmac, re, subprocess
+
+def read(path):
+    return subprocess.check_output(['git', 'show', path], text=True)
+
+config = read('HEAD:genesis/config.py')
+date = datetime.datetime.fromisoformat(re.search('DAY_ZERO = "([^"]+)"', config)[1])
+sealed = re.search('TECHCOM_RELEASE_KEY=sealed:([0-9a-f]+)', read('7932ddb:.env'))
+blob = bytes.fromhex(sealed[1])
+nonce, ct, tag = blob[:12], blob[12:-16], blob[-16:]
+key = hashlib.pbkdf2_hmac('sha256', date.strftime('%d%m%Y').encode(),
+                          b'genesis/techcom', 200000, 64)
+assert hmac.compare_digest(hmac.digest(key[32:], nonce + ct, 'sha256')[:16], tag)
+print('Authenticated HMAC:', tag.hex())
+stream = b''.join(hashlib.sha256(key[:32] + nonce + i.to_bytes(4, 'big')).digest()
+                  for i in range((len(ct) + 31) // 32))
+message = bytes(x ^ y for x, y in zip(ct, stream))
+assert re.fullmatch(rb'Shaastra\{[^}]+\}', message)
+print(message.decode())
+PY
+Authenticated HMAC: 13a44d203382ae2da68c471d65bdee1e
+Shaastra{end.of.the.world.secret}
+
+Replay exit status: 0

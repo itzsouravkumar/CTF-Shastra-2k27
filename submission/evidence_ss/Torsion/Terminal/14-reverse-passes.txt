@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 16:00:36 UTC
+>>> import befunge as bf
+>>> from itertools import accumulate
+>>> src = open('torsion.bf').read()
+>>> grid = bf.load(src)
+>>> row = (6, 7, 9)
+>>> cell = lambda s,t: grid[row[s%3]][(s + 3*(t%32) + t//32) % 79]
+>>> step = lambda s,t: (7*s + cell(s,t)) % 251
+>>> states = list(accumulate(range(128), step, initial=137))[1:]
+>>> hi, lo = src.splitlines()[2:4]
+>>> data = [16*(ord(a)-65)+ord(b)-65 for a,b in zip(hi.strip(),lo.strip())]
+>>> bytes(data).hex()
+'0c9cc45dcbe60dccbcc10040376cd878180621ef51f3f11cadcb972b4ad35c9d'
+>>> def undo(t):
+...     i = t % 32
+...     left, right = data[i-1], data[(i+1)%32]
+...     factor = left%9 + 1 if t else 3
+...     sign = -1 if t and left%2 else 1
+...     residue = data[i] - states[t] - sign*left*right
+...     data[i] = residue * pow(factor, -1, 251) % 251
+... 
+>>> undo(127)
+>>> data[-4:]
+[74, 211, 92, 13]
+>>> for t in range(126,-1,-1):
+...     undo(t)
+...     if t%32 == 0: print(t, bytes(data))
+... 
+96 b",@\xd1\xde\n\x06p\xa2\xd6{\xd1\xe1n\xf2\x97V\x95;\xd8#'\x9c\x80\x95\xc9o\x85\x9e\x98\xbf\xf5\r"
+64 b'\xf7S\xcfBn\x8b\x8a\xbe\x17\x1eT\xef\xdb\xb17\x8d\xdf\x9b\xe3T(B\xd5\xc0$c"Z\r7\xaa\xaf'
+32 b'\x13\xa3]0\xe9\xd5\x94\xbb\xaf\nC\x08\x8e\xd6\xa0V\x0e\xb6\xae\xf8.Ci\x0e\xf3\xbb\x84\xf51(\x8dc'
+0 b'Shaastra{s3lf_r3wr1t1ng_0pc0d3s}'
+>>> bytes(data)
+b'Shaastra{s3lf_r3wr1t1ng_0pc0d3s}'
+>>> exit()
+❯❯ Torsion git:(main)
+

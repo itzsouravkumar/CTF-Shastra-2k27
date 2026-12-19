@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 16:00:34 UTC
+❯❯ Torsion git:(main)PYTHON_BASIC_REPL=1 python3 -B -s -q
+>>> import befunge as bf
+>>> from itertools import accumulate
+>>> src = open('torsion.bf').read()
+>>> grid = bf.load(src)
+>>> row = (6, 7, 9)
+>>> cell = lambda s,t: grid[row[s%3]][(s + 3*(t%32) + t//32) % 79]
+>>> step = lambda s,t: (7*s + cell(s,t)) % 251
+>>> states = list(accumulate(range(128), step, initial=137))[1:]
+>>> hi, lo = src.splitlines()[2:4]
+>>> data = [16*(ord(a)-65)+ord(b)-65 for a,b in zip(hi.strip(),lo.strip())]
+>>> bytes(data).hex()
+'0c9cc45dcbe60dccbcc10040376cd878180621ef51f3f11cadcb972b4ad35c9d'
+>>> def undo(t):
+...     i = t % 32
+...     left, right = data[i-1], data[(i+1)%32]
+...     factor = left%9 + 1 if t else 3
+...     sign = -1 if t and left%2 else 1
+...     residue = data[i] - states[t] - sign*left*right
+...     data[i] = residue * pow(factor, -1, 251) % 251
+... 
+>>> undo(127)
+>>> data[-4:]
+[74, 211, 92, 13]
+>>> 
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,34 @@
+Verification run 2026-12-18 15:39:49 UTC
+Round-2 % file 'submission/evidence_ss/Scan Mania/handwritten-suffix.png'
+submission/evidence_ss/Scan Mania/handwritten-suffix.png: PNG image data, 1100 x 825, 8-bit/color RGB, non-interlaced
+Round-2 % /bin/bash submission/local-checks/camera-metadata.sh 2>&1 | tail -n 18
+printf '%s' "$owner" | base64 -D
+Base64 pass 1: VmxSS2IyRkdiRmxVYWtKcVlsVlpNMVpyWkc1aFIwMTRUMGhvYW1SNk1Eaz0=
+printf '%s' "$owner" | base64 -D
+Base64 pass 2: VlRKb2FGbFlUakJqYlVZM1ZrZG5hR014T0hoamR6MDk=
+printf '%s' "$owner" | base64 -D
+Base64 pass 3: VTJoaFlYTjBjbUY3VkdnaGMxOHhjdz09
+printf '%s' "$owner" | base64 -D
+Base64 pass 4: U2hhYXN0cmF7VGghc18xcw==
+printf '%s' "$owner" | base64 -D
+Base64 pass 5: Shaastra{Th!s_1s
+
+# The second part is a visual transcription from the existing preview of Pictures/flag.
+cmp submission/scan_work/flag.png "$folder/handwritten-suffix.png"
+suffix='_the_fl@g}'
+printf 'Handwritten suffix: %s\n' "$suffix"
+Handwritten suffix: _the_fl@g}
+printf 'Combined flag: %s%s\n' "$owner" "$suffix"
+Combined flag: Shaastra{Th!s_1s_the_fl@g}
+Round-2 % 
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,36 @@
+Run 2026-12-18 15:43:24 UTC
+
+Scan Mania  |  Run
+Round-2 % cd 'challenges/Scan Mania/Pictures'
+Pictures % file flag
+flag: ISO Media, HEIF Image HEVC Main or Main Still Picture Profile
+Pictures % magick identify -format '%m  %wx%h\n' flag
+HEIC  4096x3072
+Pictures % prefix=$(magick identify -format '%[EXIF:CameraOwnerName]' window.png | base64 -D | base64 -D | base64 -D | base64 -D | base64 -D)
+Pictures % echo "$prefix"
+Shaastra{Th!s_1s
+Pictures % handwritten_suffix='_the_fl@g}'
+Pictures % printf '%s%s\n' "$prefix" "$handwritten_suffix"
+Shaastra{Th!s_1s_the_fl@g}
+Pictures % 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,36 @@
+Run (fresh execution) | 2026-12-18 15:55:04 UTC
+❯❯ challenge_7_bananino git:(main)file bananino
+bananino: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=8776f783183c43ecb9e28075896a6cb89ce928a8, for GNU/Linux 3.2.0, stripped
+❯❯ challenge_7_bananino git:(main)xxd -l 48 bananino
+00000000: 7f45 4c46 0201 0100 0000 0000 0000 0000  .ELF............
+00000010: 0300 3e00 0100 0000 2011 0000 0000 0000  ..>..... .......
+00000020: 4000 0000 0000 0000 4031 0000 0000 0000  @.......@1......
+❯❯ challenge_7_bananino git:(main)xxd -s 0x2020 -l 64 bananino
+00002020: 29ef 35eb 492c e61b ea31 2400 0000 0000  ).5.I,...1$.....
+00002030: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00002040: 015c 3947 3d04 6b1d 771a 327b 590f 0734  .\9G=.k.w.2{Y..4
+00002050: 7d49 79a3 8bae 8283 c9c3 84bf ece2 98e9  }Iy.............
+❯❯ challenge_7_bananino git:(main)sed -n '6,13p' solve_bananino.py
+Checks (from disassembly, main @ 0x123c):
+  - input length == 12
+  - each char is '0'-'9' or 'A'-'Z' (validator @ 0x1209)
+  - pair constraint for i in 0..10: (3*key[i] + key[i+1]) & 0xFF == table[i]
+      table (rodata @ 0x2020, 11 bytes): 29 ef 35 eb 49 2c e6 1b ea 31 24
+  - XOR of all 12 key bytes == 0x09
+On success it prints the flag by decrypting a 32-byte blob (rodata @ 0x2040):
+      out[i] = enc[i] ^ key[i % 12] ^ (7*i)
+❯❯ challenge_7_bananino git:(main)python3 -B -E -s -q
+>>> from solve_bananino import TABLE, ENC, ALLOWED, find_keys, decrypt
+>>> len(ALLOWED), len(TABLE), len(ENC)
+(36, 11, 32)
+>>> 
+
+
+
+
+
+
+
+
+
+

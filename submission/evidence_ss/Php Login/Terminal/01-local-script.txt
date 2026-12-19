@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 15:53:56 UTC
+❯❯ Php Login git:(main)ls -1
+solve_phplogin.py
+❯❯ Php Login git:(main)file solve_phplogin.py
+solve_phplogin.py: Python script text executable, ASCII text
+❯❯ Php Login git:(main)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

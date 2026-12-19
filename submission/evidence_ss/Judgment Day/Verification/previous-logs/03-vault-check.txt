@@ -1,0 +1,35 @@
+Verification run 2026-12-18 15:39:58 UTC
+Round-2 % /bin/bash submission/local-checks/vault-verification.sh 2>&1 | tail -n 23
+python3 -I -B - <<'PY'
+import datetime, hashlib, hmac, re, subprocess
+
+def read(path):
+    return subprocess.check_output(['git', 'show', path], text=True)
+
+config = read('HEAD:genesis/config.py')
+date = datetime.datetime.fromisoformat(re.search('DAY_ZERO = "([^"]+)"', config)[1])
+sealed = re.search('TECHCOM_RELEASE_KEY=sealed:([0-9a-f]+)', read('7932ddb:.env'))
+blob = bytes.fromhex(sealed[1])
+nonce, ct, tag = blob[:12], blob[12:-16], blob[-16:]
+key = hashlib.pbkdf2_hmac('sha256', date.strftime('%d%m%Y').encode(),
+                          b'genesis/techcom', 200000, 64)
+assert hmac.compare_digest(hmac.digest(key[32:], nonce + ct, 'sha256')[:16], tag)
+print('Authenticated HMAC:', tag.hex())
+stream = b''.join(hashlib.sha256(key[:32] + nonce + i.to_bytes(4, 'big')).digest()
+                  for i in range((len(ct) + 31) // 32))
+message = bytes(x ^ y for x, y in zip(ct, stream))
+assert re.fullmatch(rb'Shaastra\{[^}]+\}', message)
+print(message.decode())
+PY
+Authenticated HMAC: 13a44d203382ae2da68c471d65bdee1e
+Shaastra{end.of.the.world.secret}
+Round-2 % 
+
+
+
+
+
+
+
+
+

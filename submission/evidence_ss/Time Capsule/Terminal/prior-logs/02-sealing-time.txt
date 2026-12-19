@@ -1,0 +1,37 @@
+Run 2026-12-18 15:43:13 UTC
+Time Capsule  |  Run
+Round-2 % cd 'challenges/Time Capsule'
+Time Capsule % unzip -p c1_time_capsule.zip note.txt
+Sealed the capsule backstage right after the Shaastra closing ceremony -
+28 Nov 2026, the clock on my phone said 11:47 PM. Not opening it till 2036!
+                                                            - Arjun, Chennai
+Time Capsule % unzip -p c1_time_capsule.zip capsule.bin | xxd -l 48
+00000000: fbc8 1663 c91a 97ab 7776 0ec9 52fd 5e5f  ...c....wv..R.^_
+00000010: c66a bc8b 7a7b d3e2 6805 fb33 7d83 21f7  .j..z{..h..3}.!.
+00000020: 1c1e 67cf 5e59 b226 8144 6195 537a bb28  ..g.^Y.&.Da.Sz.(
+Time Capsule % TZ=Asia/Kolkata date -j -f '%Y-%m-%d %H:%M:%S' '2026-11-28 23:47:00' '+%s000'
+1795889820000
+Time Capsule % TZ=Asia/Kolkata date -j -f '%Y-%m-%d %H:%M:%S' '2026-11-28 23:47:59' '+%s999'
+1795889879999
+Time Capsule % 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

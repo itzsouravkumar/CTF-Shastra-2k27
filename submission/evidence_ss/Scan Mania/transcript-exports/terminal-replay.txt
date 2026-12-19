@@ -1,0 +1,55 @@
+Scan Mania | Terminal replay | 2026-12-18 15:21:08 UTC
+Working directory: Round-2/
+
+archive=challenges/challenge_5/diskkkk.zip
+disk=submission/scan_work/diskkkk.img
+folder=submission/evidence_ss/challenge_5
+shasum -a 256 "$archive"
+c77cabbfac14b4977f59b709f702da328d5c1ce6f93dac173c67922ef22938c2  challenges/challenge_5/diskkkk.zip
+unzip -p "$archive" diskkkk.img | cmp - "$disk"
+file "$disk"
+submission/scan_work/diskkkk.img: DOS/MBR boot sector; partition 1 : ID=0x83, start-CHS (0x10,0,1), end-CHS (0x3ff,3,32), startsector 2048, 202752 sectors
+7z l "$disk" | grep -E '^Type =|^Offset =|Pictures/'
+Type = MBR
+Offset = 1048576
+Type = Ext
+2024-12-28 13:17:19 .....      4494266      4494336  Pictures/window.png
+2024-12-28 13:17:19 .....       746710       747520  Pictures/flag
+for name in window.png flag; do
+    7z x -so "$disk" "Pictures/$name" | cmp - "challenges/challenge_5/Pictures/$name"
+    file "challenges/challenge_5/Pictures/$name"
+done
+challenges/challenge_5/Pictures/window.png: ISO Media, HEIF Image HEVC Main or Main Still Picture Profile
+challenges/challenge_5/Pictures/flag: ISO Media, HEIF Image HEVC Main or Main Still Picture Profile
+shasum -a 256 challenges/challenge_5/Pictures/*
+a6d8e38d8348801debab87016b8d7ec641c62fd57ea7f1efe86d8a42df2463db  challenges/challenge_5/Pictures/flag
+fc4930fe21f10e79acd8d3c1e25f168dbb99097a69df67ce5d919ff7d9627523  challenges/challenge_5/Pictures/window.png
+owner=$(7z x -so "$disk" Pictures/window.png | magick identify -format '%[EXIF:CameraOwnerName]' heic:-)
+7z x -so "$disk" Pictures/window.png | magick identify -format '%[EXIF:CameraOwnerName]' heic:-
+printf 'CameraOwnerName: %s\n' "$owner"
+CameraOwnerName: Vm14U1MySXlSa2RpUm14VllXdEtjVmxzVmxwTk1WcHlXa2MxYUZJd01UUlVNR2h2WVcxU05rMUVhejA9
+for round in 1 2 3 4 5; do
+    owner=$(printf '%s' "$owner" | base64 -D)
+    printf 'Base64 pass %s: %s\n' "$round" "$owner"
+done
+printf '%s' "$owner" | base64 -D
+Base64 pass 1: VmxSS2IyRkdiRmxVYWtKcVlsVlpNMVpyWkc1aFIwMTRUMGhvYW1SNk1Eaz0=
+printf '%s' "$owner" | base64 -D
+Base64 pass 2: VlRKb2FGbFlUakJqYlVZM1ZrZG5hR014T0hoamR6MDk=
+printf '%s' "$owner" | base64 -D
+Base64 pass 3: VTJoaFlYTjBjbUY3VkdnaGMxOHhjdz09
+printf '%s' "$owner" | base64 -D
+Base64 pass 4: U2hhYXN0cmF7VGghc18xcw==
+printf '%s' "$owner" | base64 -D
+Base64 pass 5: Shaastra{Th!s_1s
+
+# The second part is a visual transcription from the existing preview of Pictures/flag.
+cp -n submission/scan_work/flag.png "$folder/handwritten-suffix.png"
+cmp submission/scan_work/flag.png "$folder/handwritten-suffix.png"
+suffix='_the_fl@g}'
+printf 'Handwritten suffix: %s\n' "$suffix"
+Handwritten suffix: _the_fl@g}
+printf 'Combined flag: %s%s\n' "$owner" "$suffix"
+Combined flag: Shaastra{Th!s_1s_the_fl@g}
+
+Replay exit status: 0

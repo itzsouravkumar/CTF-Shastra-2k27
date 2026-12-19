@@ -1,0 +1,18 @@
+ERROR 404! | Local check | 2026-12-18 15:25:15 UTC
+# Local artifact check only. View the previously recorded service response.
+file 'challenges/ERROR 404!/err'
+challenges/ERROR 404!/err: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=298b02296d77327bb2331b4005db6f24f4ef0d1a, for GNU/Linux 3.2.0, with debug_info, not stripped
+shasum -a 256 'challenges/ERROR 404!/err'
+f29e956b0d2c8dbabcc764f5882e73f0232d4b84b553da542262ab8156b714f0  challenges/ERROR 404!/err
+cmp 'challenges/ERROR 404!/err' 'submission/evidence_ss/ERROR 404!/original/err'
+grep -F 'Fl@g: Shaastra{' CTF_PROGRESS.md
+    y0u'v3 g0t 1t ! Fl@g: Shaastra{th3_c4k3_w4s_4_l13_but_th3_0v3rfl0w_w4s_r34l}
+python3 -I -B - <<'PY'
+import re
+from pathlib import Path
+text = Path('CTF_PROGRESS.md').read_text()
+flag = re.search(r'Fl@g: (Shaastra\{[^}]+\})', text)[1]
+assert any(flag in line and 'ERROR 404!' in line for line in text.splitlines())
+print('Recorded response matches the tracker. No live service run.')
+PY
+Recorded response matches the tracker. No live service run.

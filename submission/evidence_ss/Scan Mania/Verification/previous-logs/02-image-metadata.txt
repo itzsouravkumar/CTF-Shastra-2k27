@@ -1,0 +1,35 @@
+Verification run 2026-12-18 15:39:41 UTC
+Round-2 % cd 'challenges/Scan Mania/Pictures'
+Pictures % magick identify -format '%[EXIF:*]' window.png | grep -E 'OwnerName|Make=|Model=|DateTime='
+exif:CameraOwnerName=Vm14U1MySXlSa2RpUm14VllXdEtjVmxzVmxwTk1WcHlXa2MxYUZJd01UUlVNR2h2WVcxU05rMUVhejA9
+exif:DateTime=2024:12:28 12:28:39
+exif:LensModel=OnePlus 11R 5G back camera 5.59mm f/1.8
+exif:Make=OnePlus
+exif:Model=OnePlus 11R 5G
+Pictures % owner=$(magick identify -format '%[EXIF:CameraOwnerName]' window.png)
+Pictures % for n in 1 2 3 4 5; do owner=$(printf %s "$owner" | base64 -D); echo "$owner"; done
+VmxSS2IyRkdiRmxVYWtKcVlsVlpNMVpyWkc1aFIwMTRUMGhvYW1SNk1Eaz0=
+VlRKb2FGbFlUakJqYlVZM1ZrZG5hR014T0hoamR6MDk=
+VTJoaFlYTjBjbUY3VkdnaGMxOHhjdz09
+U2hhYXN0cmF7VGghc18xcw==
+Shaastra{Th!s_1s
+Pictures % 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

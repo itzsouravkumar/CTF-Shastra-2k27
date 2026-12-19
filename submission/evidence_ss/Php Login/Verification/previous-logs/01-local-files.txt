@@ -1,0 +1,35 @@
+Verification run 2026-12-18 15:40:14 UTC
+Round-2 % cd 'challenges/Php Login'
+Php Login % ls -1
+solve_phplogin.py
+Php Login % file solve_phplogin.py
+solve_phplogin.py: Python script text executable, ASCII text
+Php Login % shasum -a 256 solve_phplogin.py
+673817c83d00da28abbb4aa3f7c120cd89532b350681dd98cb06b965c7a6fb8c  solve_phplogin.py
+Php Login % 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

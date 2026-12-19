@@ -1,0 +1,35 @@
+Run (fresh execution) | 2026-12-18 15:53:55 UTC
+❯❯ ERROR 404! git:(main)ls -1
+err
+flag.txt
+solve_err.py
+❯❯ ERROR 404! git:(main)file err
+err: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=298b02296d77327bb2331b4005db6f24f4ef0d1a, for GNU/Linux 3.2.0, with debug_info, not stripped
+❯❯ ERROR 404! git:(main)wc -c err
+   19360 err
+❯❯ ERROR 404! git:(main)xxd -l 48 err
+00000000: 7f45 4c46 0201 0100 0000 0000 0000 0000  .ELF............
+00000010: 0200 3e00 0100 0000 1011 4000 0000 0000  ..>.......@.....
+00000020: 4000 0000 0000 0000 2042 0000 0000 0000  @....... B......
+❯❯ ERROR 404! git:(main)shasum -a 256 err
+f29e956b0d2c8dbabcc764f5882e73f0232d4b84b553da542262ab8156b714f0  err
+❯❯ ERROR 404! git:(main)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

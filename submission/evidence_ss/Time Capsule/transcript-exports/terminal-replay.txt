@@ -1,0 +1,64 @@
+Time Capsule | Terminal replay | 2026-12-18 15:20:56 UTC
+Working directory: Round-2/
+
+cd challenges/challenge_2
+shasum -a 256 c1_time_capsule.zip
+d887701e2a7588504f990367c40b0483ceacf3b8e91a1b884cfd6fe48ba880d4  c1_time_capsule.zip
+unzip -t c1_time_capsule.zip
+Archive:  c1_time_capsule.zip
+    testing: note.txt                 OK
+    testing: capsule.bin              OK
+    testing: capsule.py               OK
+No errors detected in compressed data of c1_time_capsule.zip.
+unzip -p c1_time_capsule.zip note.txt
+Sealed the capsule backstage right after the Shaastra closing ceremony -
+28 Nov 2026, the clock on my phone said 11:47 PM. Not opening it till 2036!
+                                                            - Arjun, Chennai
+unzip -p c1_time_capsule.zip capsule.py | grep -E 'moment =|key =|iv =|ct ='
+    moment = time.time_ns() // 1_000_000          # the exact millisecond of sealing
+    key = hashlib.sha256(str(moment).encode()).digest()[:16]
+    iv = os.urandom(16)
+    ct = AES.new(key, AES.MODE_CBC, iv).encrypt(pad(message, 16))
+python3 -B - <<'PY'
+import datetime, hashlib, subprocess, zipfile
+from zoneinfo import ZoneInfo
+from Crypto.Cipher import AES
+from Crypto.Util.Padding import unpad
+
+with zipfile.ZipFile('c1_time_capsule.zip') as archive:
+    original = archive.read('capsule.bin')
+iv, ciphertext = original[:16], original[16:]
+zone = ZoneInfo('Asia/Kolkata')
+minute = datetime.datetime(2026, 11, 28, 23, 47, tzinfo=zone)
+start = int(minute.timestamp()) * 1000
+print('Millisecond range:', start, 'to', start + 59999)
+matches = []
+for moment in range(start, start + 60000):
+    key = hashlib.sha256(str(moment).encode()).digest()[:16]
+    plain = AES.new(key, AES.MODE_CBC, iv).decrypt(ciphertext)
+    if b'Shaastra{' in plain:
+        matches.append((moment, key, unpad(plain, 16)))
+print('Matching timestamps:', len(matches))
+(moment, key, message), = matches
+print('Unix milliseconds:', moment)
+print('Chennai time:', datetime.datetime.fromtimestamp(moment / 1000, zone))
+encoded = subprocess.run(
+    ['openssl', 'enc', '-aes-128-cbc', '-e', '-K', key.hex(), '-iv', iv.hex()],
+    input=message, capture_output=True, check=True
+)
+assert iv + encoded.stdout == original
+print('OpenSSL re-encryption matched all', len(original), 'bytes.')
+print(message.decode())
+PY
+Millisecond range: 1795889820000 to 1795889879999
+Matching timestamps: 1
+Unix milliseconds: 1795889870721
+Chennai time: 2026-11-28 23:47:50.721000+05:30
+OpenSSL re-encryption matched all 160 bytes.
+Dear future me,
+if you are reading this, the capsule worked. the code to claim the prize is
+Shaastra{time.is.not.a.secret.key.2b9f}
+- A
+
+
+Replay exit status: 0

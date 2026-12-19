@@ -1,0 +1,35 @@
+Verification run 2026-12-18 15:40:24 UTC
+Round-2 % cd 'challenges/Constant Time'
+Constant Time % shasum -a 256 c2_constant_time.zip solve_ctaes.py
+08a772aeda3c1f53b29972d0f778e1f8a9fcb70be6f240919c97e04cb8537956  c2_constant_time.zip
+ed2cd035153d5d3f431cfaa7308a084d4cf1fd0421f4d0253fa568a3fccdc13a  solve_ctaes.py
+Constant Time % python3 -B -E -s solve_ctaes.py
+rank: 128
+key: 76bba2c68c5ad5edb0aa0eef76413e46
+memo verifies: True
+PRIVATE // prize vault release code
+code: Shaastra{no.inverse.no.nonlinearity.no.secret.a6d3}
+do not forward.
+
+Constant Time % 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

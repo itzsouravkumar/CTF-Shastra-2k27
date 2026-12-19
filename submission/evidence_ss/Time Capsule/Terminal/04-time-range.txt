@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 15:53:37 UTC
+---------                     -------
+     1030                     3 files
+❯❯ Time Capsule git:(main)unzip -p c1_time_capsule.zip note.txt
+Sealed the capsule backstage right after the Shaastra closing ceremony -
+28 Nov 2026, the clock on my phone said 11:47 PM. Not opening it till 2036!
+                                                            - Arjun, Chennai
+❯❯ Time Capsule git:(main)unzip -p c1_time_capsule.zip capsule.py | sed -n '8,14p'
+def seal(message: bytes, out: str = "capsule.bin") -> None:
+    moment = time.time_ns() // 1_000_000          # the exact millisecond of sealing
+    key = hashlib.sha256(str(moment).encode()).digest()[:16]
+    iv = os.urandom(16)
+    ct = AES.new(key, AES.MODE_CBC, iv).encrypt(pad(message, 16))
+    open(out, "wb").write(iv + ct)
+
+❯❯ Time Capsule git:(main)unzip -p c1_time_capsule.zip capsule.bin | xxd -l 48
+00000000: fbc8 1663 c91a 97ab 7776 0ec9 52fd 5e5f  ...c....wv..R.^_
+00000010: c66a bc8b 7a7b d3e2 6805 fb33 7d83 21f7  .j..z{..h..3}.!.
+00000020: 1c1e 67cf 5e59 b226 8144 6195 537a bb28  ..g.^Y.&.Da.Sz.(
+❯❯ Time Capsule git:(main)python3 -I -B -q
+>>> import zipfile, hashlib
+>>> from Crypto.Cipher import AES
+>>> from Crypto.Util.Padding import unpad
+>>> blob = zipfile.ZipFile('c1_time_capsule.zip').read('capsule.bin')
+>>> iv, ct = blob[:16], blob[16:]
+>>> len(iv), len(ct), iv.hex()
+(16, 144, 'fbc81663c91a97ab77760ec952fd5e5f')
+>>> from datetime import datetime
+>>> from zoneinfo import ZoneInfo
+>>> zone = ZoneInfo('Asia/Kolkata')
+>>> minute = datetime(2026, 11, 28, 23, 47, tzinfo=zone)
+>>> start = int(minute.timestamp()) * 1000
+>>> times = range(start, start + 60000)
+>>> times[0], times[-1], len(times)
+(1795889820000, 1795889879999, 60000)
+>>> 
+

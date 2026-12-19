@@ -1,0 +1,16 @@
+Service banner:
+You wake up inside a dark labyrinth. Navigate using w/s/a/d.
+Start. (exits: 1)
+Move>
+
+Observations from probing:
+- Only 4 commands matter: w/s/a/d (newline-terminated).
+- Responses seen:
+  - "Blocked by a wall.\nMove>"  (no position change)
+  - "Moved. (exits: N)\nMove>"   (moved into room with N exits)
+  - "You're trapped!\n"          (run ends / connection dies)  -- trap room
+  - "Exit reached! Flag: Shaastra{...}"                        -- goal
+
+Trap found (from first solve attempt, path from start): ddssssddwwwwdd -> "You're trapped!"
+Safe path to flag: ddssssddddddssddddssssss
+Flag: Shaastra{y0u_3sc4p3d_th3_gl4d3_n0w_run_m4z3_runn3r}

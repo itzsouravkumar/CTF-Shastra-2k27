@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 15:58:29 UTC
+❯❯ Torsion git:(main)unzip -l torsion.zip
+Archive:  torsion.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      345  12-18-2026 00:40   README.md
+     1067  12-18-2026 00:40   torsion.bf
+     2724  12-18-2026 00:40   befunge.py
+---------                     -------
+     4136                     3 files
+❯❯ Torsion git:(main)unzip -n torsion.zip
+Archive:  torsion.zip
+  inflating: README.md               
+  inflating: torsion.bf              
+  inflating: befunge.py              
+❯❯ Torsion git:(main)cat README.md
+# Torsion  (misc, hard)
+
+A flag checker written in Befunge-93. It runs on an 80x25 torus.
+
+    python3 befunge.py torsion.bf
+    > Shaastra{...}
+
+`befunge.py` is the reference interpreter. Cells hold unbounded integers,
+`~` returns -1 on EOF, and `g`/`p` outside the grid read 0 or do nothing.
+
+Patching it is up to you. It might not like that.
+❯❯ Torsion git:(main)
+
+
+
+
+
+
+
+
+

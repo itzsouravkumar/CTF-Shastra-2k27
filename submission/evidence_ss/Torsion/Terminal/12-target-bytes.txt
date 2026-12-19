@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 16:00:30 UTC
+❯❯ Torsion git:(main)PYTHON_BASIC_REPL=1 python3 -B -s -q
+>>> import befunge as bf
+>>> from itertools import accumulate
+>>> src = open('torsion.bf').read()
+>>> grid = bf.load(src)
+>>> row = (6, 7, 9)
+>>> cell = lambda s,t: grid[row[s%3]][(s + 3*(t%32) + t//32) % 79]
+>>> step = lambda s,t: (7*s + cell(s,t)) % 251
+>>> states = list(accumulate(range(128), step, initial=137))[1:]
+>>> hi, lo = src.splitlines()[2:4]
+>>> data = [16*(ord(a)-65)+ord(b)-65 for a,b in zip(hi.strip(),lo.strip())]
+>>> bytes(data).hex()
+'0c9cc45dcbe60dccbcc10040376cd878180621ef51f3f11cadcb972b4ad35c9d'
+>>> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

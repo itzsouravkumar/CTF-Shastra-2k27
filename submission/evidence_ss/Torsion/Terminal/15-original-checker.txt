@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 16:00:50 UTC
+❯❯ Torsion git:(main)unzip -p torsion.zip befunge.py | cmp - befunge.py && echo 'Interpreter matches ZIP'
+Interpreter matches ZIP
+❯❯ Torsion git:(main)unzip -p torsion.zip torsion.bf | cmp - torsion.bf && echo 'Playfield matches ZIP'
+Playfield matches ZIP
+❯❯ Torsion git:(main)printf '%s\n' 'Shaastra{s3lf_r3wr1t1ng_0pc0d3s}' | python3 -I -B befunge.py torsion.bf
+Correct!
+❯❯ Torsion git:(main)printf '%s\n' 'Shaastra{s3lf_r3wr1t1ng_0pc0d3S}' | python3 -I -B befunge.py torsion.bf
+Nope
+❯❯ Torsion git:(main)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

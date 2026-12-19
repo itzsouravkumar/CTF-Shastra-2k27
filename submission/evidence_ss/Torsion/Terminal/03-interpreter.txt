@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 15:58:31 UTC
+    19	 >                                        v
+    20	^                                         _74gv
+    21	                                   @,,,,"Nope"_"!tcerroC",,,,,,,,@
+❯❯ Torsion git:(main)head -30 befunge.py
+#!/usr/bin/env python3
+# Reference Befunge-93 interpreter for this challenge.
+# 80x25 torus, cells hold unbounded ints, ~ returns -1 on EOF,
+# g/p out of bounds read 0 / are ignored, / and % truncate toward zero.
+import sys, random
+W, H = 80, 25
+def load(src):
+    g = [[32]*W for _ in range(H)]
+    for y, line in enumerate(src.split('\n')[:H]):
+        for x, c in enumerate(line[:W]): g[y][x] = ord(c)
+    return g
+def run(src, inp, maxsteps=10**8):
+    g = load(src); st = []; x = y = 0; dx, dy = 1, 0; sm = False
+    inp = list(inp.encode()); out = []
+    pop = lambda: st.pop() if st else 0
+    for _ in range(maxsteps):
+        c = g[y][x]
+        if sm:
+            if c == 34: sm = False
+            else: st.append(c)
+        else:
+            ch = chr(c) if 0 <= c < 0x110000 else ' '
+            if ch.isdigit(): st.append(c-48)
+            elif ch == '+': b,a=pop(),pop(); st.append(a+b)
+            elif ch == '-': b,a=pop(),pop(); st.append(a-b)
+            elif ch == '*': b,a=pop(),pop(); st.append(a*b)
+            elif ch == '/': b,a=pop(),pop(); st.append(int(a/b) if b else 0)
+            elif ch == '%': b,a=pop(),pop(); st.append(int(__import__('math').fmod(a,b)) if b else 0)
+            elif ch == '!': st.append(int(pop()==0))
+            elif ch == '`': b,a=pop(),pop(); st.append(int(a>b))
+❯❯ Torsion git:(main)
+

@@ -1,0 +1,33 @@
+Run 2026-12-18 15:43:27 UTC
+Judgment Day  |  Run
+Round-2 % cd 'challenges/Judgment Day'
+Judgment Day % shasum -a 256 resume.pdf
+ce94c33ad1503f5d54a62cddc1ef69ecfe7d3601d8ae24e9bc893bb51f315531  resume.pdf
+Judgment Day % python3 -I -c 'import pymupdf as pdf; doc=pdf.open("resume.pdf"); print(doc.metadata["title"])'
+Dave Synthmort - Resume
+Judgment Day % python3 -I -c 'import pymupdf as pdf; doc=pdf.open("resume.pdf"); print(*[l["uri"] for l in doc[0].get_links() if "github.com" in l["uri"]], sep="\n")'
+https://github.com/Dave-Synthmort
+https://github.com/Dave-Synthmort/lsm-kv
+https://github.com/Dave-Synthmort/raft-lite
+Judgment Day % python3 -I -c 'import pymupdf as pdf; doc=pdf.open("resume.pdf"); print([s for s in doc[0].get_text().splitlines() if "TECHCOM" in s])'
+['•  Backend lead for Project TECHCOM (internal, unreleased): orchestration and scheduling layer for long-running']
+Judgment Day % 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

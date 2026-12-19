@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 15:53:41 UTC
+00000000: fbc8 1663 c91a 97ab 7776 0ec9 52fd 5e5f  ...c....wv..R.^_
+00000010: c66a bc8b 7a7b d3e2 6805 fb33 7d83 21f7  .j..z{..h..3}.!.
+00000020: 1c1e 67cf 5e59 b226 8144 6195 537a bb28  ..g.^Y.&.Da.Sz.(
+❯❯ Time Capsule git:(main)python3 -I -B -q
+>>> import zipfile, hashlib
+>>> from Crypto.Cipher import AES
+>>> from Crypto.Util.Padding import unpad
+>>> blob = zipfile.ZipFile('c1_time_capsule.zip').read('capsule.bin')
+>>> iv, ct = blob[:16], blob[16:]
+>>> len(iv), len(ct), iv.hex()
+(16, 144, 'fbc81663c91a97ab77760ec952fd5e5f')
+>>> from datetime import datetime
+>>> from zoneinfo import ZoneInfo
+>>> zone = ZoneInfo('Asia/Kolkata')
+>>> minute = datetime(2026, 11, 28, 23, 47, tzinfo=zone)
+>>> start = int(minute.timestamp()) * 1000
+>>> times = range(start, start + 60000)
+>>> times[0], times[-1], len(times)
+(1795889820000, 1795889879999, 60000)
+>>> key = lambda t: hashlib.sha256(str(t).encode()).digest()[:16]
+>>> decrypt = lambda t: AES.new(key(t), AES.MODE_CBC, iv).decrypt(ct)
+>>> hits = [t for t in times if b'Shaastra{' in decrypt(t)]
+>>> hits
+[1795889870721]
+>>> datetime.fromtimestamp(hits[0]/1000, zone).isoformat()
+'2026-11-28T23:47:50.721000+05:30'
+>>> message = unpad(decrypt(hits[0]), 16)
+>>> print(message.decode())
+Dear future me,
+if you are reading this, the capsule worked. the code to claim the prize is
+Shaastra{time.is.not.a.secret.key.2b9f}
+- A
+
+>>> exit()
+❯❯ Time Capsule git:(main)
+

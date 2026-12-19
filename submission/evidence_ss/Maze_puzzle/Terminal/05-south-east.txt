@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 15:54:11 UTC
+d
+Move> Moved. (exits: 2)
+s
+Move> Moved. (exits: 2)
+s
+Move> Moved. (exits: 3)
+s
+Move> Moved. (exits: 2)
+s
+Move> Moved. (exits: 3)
+d
+Move> Moved. (exits: 2)
+d
+Move> Moved. (exits: 3)
+d
+Move> Moved. (exits: 2)
+d
+Move> Moved. (exits: 2)
+d
+Move> Moved. (exits: 2)
+d
+Move> Moved. (exits: 2)
+s
+Move> Moved. (exits: 2)
+s
+Move> Moved. (exits: 3)
+d
+Move> Moved. (exits: 2)
+d
+Move> Moved. (exits: 3)
+d
+Move> Moved. (exits: 2)
+d
+Move> Moved. (exits: 3)
+
+

@@ -1,0 +1,39 @@
+Git World | Local check | 2026-12-18 15:25:07 UTC
+cd 'challenges/Git World/gitquestion'
+git --no-pager log --all --reverse --format='%h %an %s'
+fa82158 user1 first commit
+820ac67 user2 second commit
+d02ffa0 user3 third commit
+5f1fc36 ster_!n fourth commit
+eb1b126 user5 fifth commit
+d1f4af4 user6 sixth commit
+9033644 user7 seventh commit
+a97a1c8 user8 eighth commit
+974315c user9 nineth commit
+7aa8173 user10 tenth commit
+f1d52f5 user11 last commit
+git show 9033644:msg.txt
+Hello Participant!
+Welcome to Shaastra CTF 2025!!
+We are glad you are here
+Here is the flag for you: Shaastra{m@echo
+
+git show 5f1fc36:msg.txt
+Hello Participant!
+Welcome to Shaastra CTF 2025!!
+We are glad you are here
+This Commit helps you find 2nd part of flagecho
+
+git show -s --format='%an' 5f1fc36
+ster_!n
+git show side:flag.txt
+And here is the last part: _g1t_commit} echo
+
+first=$(git show 9033644:msg.txt | awk 'END{print $NF}')
+git show 9033644:msg.txt | awk 'END{print $NF}'
+middle=$(git show -s --format='%an' 5f1fc36)
+git show -s --format='%an' 5f1fc36
+last=$(git show side:flag.txt | awk 'END{print $NF}')
+git show side:flag.txt | awk 'END{print $NF}'
+printf '%s%s%s\n' "$first" "$middle" "$last"
+Shaastra{m@ster_!n_g1t_commit}

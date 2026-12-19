@@ -1,0 +1,34 @@
+Verification run 2026-12-18 15:40:06 UTC
+Round-2 % moves=ddssssddddddssddddssssss
+Round-2 % for m in ${(s::)moves}; do echo "$m"; sleep 0.16; done | nc -G 6 -w 6 34.14.161.157 5002 | LC_ALL=C tr -cd '\12\40-\176' | tail -n 24
+Move> Moved. (exits: 2)
+Move> Moved. (exits: 2)
+Move> Moved. (exits: 3)
+Move> Moved. (exits: 2)
+Move> Moved. (exits: 3)
+Move> Moved. (exits: 2)
+Move> Moved. (exits: 3)
+Move> Moved. (exits: 2)
+Move> Moved. (exits: 2)
+Move> Moved. (exits: 2)
+Move> Moved. (exits: 2)
+Move> Moved. (exits: 2)
+Move> Moved. (exits: 3)
+Move> Moved. (exits: 2)
+Move> Moved. (exits: 3)
+Move> Moved. (exits: 2)
+Move> Moved. (exits: 3)
+Move> Moved. (exits: 2)
+Move> Moved. (exits: 3)
+Move> Moved. (exits: 2)
+Move> Moved. (exits: 2)
+Move> Moved. (exits: 2)
+Move> Exit reached! Flag: Shaastra{y0u_3sc4p3d_th3_gl4d3_n0w_run_m4z3_runn3r}
+
+Round-2 % 
+
+
+
+
+
+

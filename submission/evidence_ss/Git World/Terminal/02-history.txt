@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 15:53:02 UTC
+❯❯ gitquestion git:(master)ls -a
+.	..	.git	msg.txt
+❯❯ gitquestion git:(master)cat msg.txt; echo
+Hello Participant!
+Welcome to Shaastra CTF 2027!!
+We are glad you are here
+Keep searching for the flag!
+All the Best :)
+
+❯❯ gitquestion git:(master)git --no-pager branch -a
+* master
+  side
+❯❯ gitquestion git:(master)git --no-pager log --all --oneline --reverse
+fa82158 first commit
+820ac67 second commit
+d02ffa0 third commit
+5f1fc36 fourth commit
+eb1b126 fifth commit
+d1f4af4 sixth commit
+9033644 seventh commit
+a97a1c8 eighth commit
+974315c nineth commit
+7aa8173 (HEAD -> master) tenth commit
+f1d52f5 (side) last commit
+❯❯ gitquestion git:(master)
+
+
+
+
+
+
+
+
+
+
+

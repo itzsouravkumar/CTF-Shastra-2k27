@@ -1,0 +1,36 @@
+Run (fresh execution) | 2026-12-18 15:54:35 UTC
+❯❯ genesis.git git:(main)git remote get-url origin
+https://github.com/Dave-Synthmort/genesis.git
+❯❯ genesis.git git:(main)git --no-pager show HEAD:README.md | head -5
+# Genesis
+
+> Formerly **TECHCOM** (internal codename). Renamed before the public README. Mostly.
+
+A goal-pursuing agent orchestrator: plan, act, reflect, spawn more agents.
+❯❯ genesis.git git:(main)git --no-pager log --oneline --all -- .env
+❯❯ genesis.git git:(main)cat FETCH_HEAD
+2412d26aec7b3ecdcf8bf1891a80c0d02e03a89d		'refs/pull/1/head' of https://github.com/Dave-Synthmort/genesis
+❯❯ genesis.git git:(main)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

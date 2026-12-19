@@ -1,0 +1,35 @@
+Verification run 2026-12-18 15:40:16 UTC
+Round-2 % /bin/bash submission/local-checks/saved-login-result.sh 2>&1 | tail -n +2
+# Local artifact check only. View the previously recorded service response.
+file 'challenges/Php Login/solve_phplogin.py'
+challenges/Php Login/solve_phplogin.py: Python script text executable, ASCII text
+shasum -a 256 'challenges/Php Login/solve_phplogin.py'
+673817c83d00da28abbb4aa3f7c120cd89532b350681dd98cb06b965c7a6fb8c  challenges/Php Login/solve_phplogin.py
+grep -F 'Response contained:' CTF_PROGRESS.md | grep -F 'Access Granted!'
+  - Response contained: `Access Granted! Welcome back. Flag: Shaastra{w0w_u_g03_y03r_a45w3r}`
+python3 -I -B - <<'PY'
+import re
+from pathlib import Path
+text = Path('CTF_PROGRESS.md').read_text()
+flag = re.search(r'Access Granted!.*?Flag: (Shaastra\{[^}]+\})', text)[1]
+assert any(flag in line and 'Php Login' in line for line in text.splitlines())
+print('Recorded response matches the tracker. No live service run.')
+PY
+Recorded response matches the tracker. No live service run.
+Round-2 % 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

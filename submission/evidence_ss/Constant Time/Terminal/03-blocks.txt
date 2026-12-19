@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 15:54:57 UTC
+
+❯❯ Constant Time git:(main)wc -c memo.txt memo.txt.enc vault.txt.enc
+     172 memo.txt
+     176 memo.txt.enc
+     112 vault.txt.enc
+     460 total
+❯❯ Constant Time git:(main)sed -n '4,9p;19,22p' ctaes.py
+# Changelog (from the commit message):
+#   The S-box lookup table leaked our key through cache timing in the last
+#   audit. This version computes the S-box with pure bit operations instead
+#   of a table, so it runs in constant time. I dropped the GF(2^8) inversion
+#   step too - it was the slow part, and the affine transform alone already
+#   scrambles the bits nicely. Everything else is textbook AES-128.
+
+def sbox(x):
+    # AES affine transform: b ^ rotl(b,1) ^ rotl(b,2) ^ rotl(b,3) ^ rotl(b,4) ^ 0x63
+    return x ^ rotl8(x, 1) ^ rotl8(x, 2) ^ rotl8(x, 3) ^ rotl8(x, 4) ^ 0x63
+❯❯ Constant Time git:(main)xxd -l 32 memo.txt.enc
+00000000: d63a fbe6 2f58 1312 5ad0 5620 5621 5e06  .:../X..Z.V V!^.
+00000010: 39cc 1b10 e9b7 ccab 7647 5c39 7c63 fd6a  9.......vG\9|c.j
+❯❯ Constant Time git:(main)xxd -l 32 vault.txt.enc
+00000000: 46e0 75d7 25d2 3c80 8298 a5f2 4ad4 4c32  F.u.%.<.....J.L2
+00000010: 1ae1 1507 f27a 6449 beae 53ae a55b 7baf  .....zdI..S..[{.
+❯❯ Constant Time git:(main)python3 -B -E -s -q
+>>> from ctaes import sbox
+>>> hex(sbox(0))
+'0x63'
+>>> all(sbox(x ^ 1) == sbox(x) ^ sbox(1) ^ sbox(0) for x in range(256))
+True
+>>> open('memo.txt','rb').read(16)
+b'MEMO // Shaastra'
+>>> open('memo.txt.enc','rb').read(16).hex()
+'d63afbe62f5813125ad0562056215e06'
+>>> exit()
+❯❯ Constant Time git:(main)
+

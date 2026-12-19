@@ -1,0 +1,35 @@
+Run (fresh execution) | 2026-12-18 15:59:15 UTC
+❯❯ Torsion git:(main)python3 -B -E -s -q
+>>> import inspect, befunge as bf
+>>> src = open('torsion.bf').read()
+>>> writes = []
+>>> code = inspect.getsource(bf.run)
+>>> code = code.replace('g[yy][xx]=v', 'g[yy][xx]=v; writes.append((xx,yy,v))')
+>>> scope = dict(vars(bf), writes=writes)
+>>> exec(code, scope)
+>>> scope['run'](src, 'A'*32)
+'Nope'
+>>> writes[65:87]
+[(1, 4, 0), (2, 4, 137), (6, 4, 0), (4, 4, 65), (5, 4, 65), (2, 4, 73), (3, 4, 226), (1, 1, 226), (8, 10, 50), (4, 11, 43), (1, 4, 1), (6, 4, 1), (4, 4, 226), (5, 4, 65), (2, 4, 41), (3, 4, 52), (2, 1, 52), (8, 10, 56), (4, 11, 43), (1, 4, 2), (6, 4, 2), (4, 4, 52)]
+>>> len([v for x,y,v in writes if y == 1])
+160
+>>> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

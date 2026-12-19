@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 16:00:04 UTC
+❯❯ Torsion git:(main)python3 -B -E -s -q
+>>> import befunge as bf
+>>> from itertools import accumulate
+>>> src = open('torsion.bf').read()
+>>> grid = bf.load(src)
+>>> row = (6, 7, 9)
+>>> cell = lambda s,t: grid[row[s%3]][(s + 3*(t%32) + t//32) % 79]
+>>> step = lambda s,t: (7*s + cell(s,t)) % 251
+>>> states = list(accumulate(range(128),step,initial=137))[1:]
+>>> states[:10]
+[73, 41, 148, 64, 229, 129, 182, 72, 114, 77]
+>>> cell(137,0), chr(cell(137,0))
+(118, 'v')
+>>> 63001 % 251
+0
+>>> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

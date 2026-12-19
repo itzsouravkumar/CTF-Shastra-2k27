@@ -1,0 +1,35 @@
+Verification run 2026-12-18 15:39:26 UTC
+Round-2 % cd 'challenges/Git World/gitquestion'
+gitquestion % git ls-tree --name-only side
+flag.txt
+msg.txt
+gitquestion % git --no-pager show side:flag.txt; echo
+And here is the last part: _g1t_commit} 
+gitquestion % first=$(git show 9033644:msg.txt | awk 'END{print $NF}')
+gitquestion % middle=$(git show -s --format='%an' 5f1fc36)
+gitquestion % last=$(git show side:flag.txt | awk 'END{print $NF}')
+gitquestion % printf '%s%s%s\n' "$first" "$middle" "$last"
+Shaastra{m@ster_!n_g1t_commit}
+gitquestion % 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

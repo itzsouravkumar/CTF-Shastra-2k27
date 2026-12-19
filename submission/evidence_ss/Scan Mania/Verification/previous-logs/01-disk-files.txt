@@ -1,0 +1,34 @@
+Verification run 2026-12-18 15:39:37 UTC
+Round-2 % unzip -l 'challenges/Scan Mania/diskkkk.zip'
+Archive:  challenges/Scan Mania/diskkkk.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+104857600  01-04-2025 22:52   diskkkk.img
+---------                     -------
+104857600                     1 file
+Round-2 % file submission/scan_work/diskkkk.img
+submission/scan_work/diskkkk.img: DOS/MBR boot sector; partition 1 : ID=0x83, start-CHS (0x10,0,1), end-CHS (0x3ff,3,32), startsector 2048, 202752 sectors
+Round-2 % 7z l submission/scan_work/diskkkk.img | grep -E '^Type =|^Offset =|Pictures/'
+Type = MBR
+Offset = 1048576
+Type = Ext
+2024-12-28 13:17:19 .....      4494266      4494336  Pictures/window.png
+2024-12-28 13:17:19 .....       746710       747520  Pictures/flag
+Round-2 % file 'challenges/Scan Mania/Pictures/'*
+challenges/Scan Mania/Pictures/flag:       ISO Media, HEIF Image HEVC Main or Main Still Picture Profile
+challenges/Scan Mania/Pictures/window.png: ISO Media, HEIF Image HEVC Main or Main Still Picture Profile
+Round-2 % 
+
+
+
+
+
+
+
+
+
+
+
+
+
+

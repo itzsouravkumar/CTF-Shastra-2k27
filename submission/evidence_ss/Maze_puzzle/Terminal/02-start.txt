@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 15:54:03 UTC
+❯❯ Maze_puzzle git:(main)grep -E '^(Safe path|Trap found)' maze_notes.txt
+Trap found (from first solve attempt, path from start): ddssssddwwwwdd -> "You're trapped!"
+Safe path to flag: ddssssddddddssddddssssss
+❯❯ Maze_puzzle git:(main)route=$(head -1 maze_flag_path.txt); echo "$route"
+ddssssddddddssddddssssss
+❯❯ Maze_puzzle git:(main)printf '%s\n' "${(s::)route}" | uniq -c
+   2 d
+   4 s
+   6 d
+   2 s
+   4 d
+   6 s
+❯❯ Maze_puzzle git:(main)nc -G 6 -w 20 34.14.161.157 5002 | LC_ALL=C tr -cd '\12\40-\176'
+You wake up inside a dark labyrinth. Navigate using w/s/a/d.
+Start. (exits: 1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,36 @@
+Run (fresh execution) | 2026-12-18 15:54:23 UTC
+❯❯ scan_work git:(main)file diskkkk.img
+diskkkk.img: DOS/MBR boot sector; partition 1 : ID=0x83, start-CHS (0x10,0,1), end-CHS (0x3ff,3,32), startsector 2048, 202752 sectors
+❯❯ scan_work git:(main)7z l diskkkk.img | grep -E '^Type =|^Offset =|Pictures/'
+Type = MBR
+Offset = 1048576
+Type = Ext
+2024-12-28 13:17:19 .....      4494266      4494336  Pictures/window.png
+2024-12-28 13:17:19 .....       746710       747520  Pictures/flag
+❯❯ scan_work git:(main)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

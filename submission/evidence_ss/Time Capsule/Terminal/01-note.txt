@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 15:53:30 UTC
+❯❯ Time Capsule git:(main)unzip -l c1_time_capsule.zip
+Archive:  c1_time_capsule.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      226  12-17-2026 19:39   note.txt
+      160  12-17-2026 19:39   capsule.bin
+      644  12-17-2026 19:35   capsule.py
+---------                     -------
+     1030                     3 files
+❯❯ Time Capsule git:(main)unzip -p c1_time_capsule.zip note.txt
+Sealed the capsule backstage right after the Shaastra closing ceremony -
+28 Nov 2026, the clock on my phone said 11:47 PM. Not opening it till 2036!
+                                                            - Arjun, Chennai
+❯❯ Time Capsule git:(main)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

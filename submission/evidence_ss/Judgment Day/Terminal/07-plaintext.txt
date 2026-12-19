@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 15:54:46 UTC
+# key is the usual (the day it all started).
+❯❯ genesis.git git:(main)git grep -h 'DAY_ZERO =' HEAD -- '*.py'
+DAY_ZERO = "1997-08-29T02:14:00"  # reference clock for scheduling experiments
+❯❯ genesis.git git:(main)git grep -h -E 'DDMMYYYY|pbkdf2_hmac|compare_digest' HEAD -- '*.py'
+    k = hashlib.pbkdf2_hmac("sha256", key.encode(), SALT, ROUNDS, dklen=64)
+    """key: a date, DDMMYYYY. (Same one as always. Yes, I know.)"""
+    if not hmac.compare_digest(tag, hmac.new(mac, nonce + ct, "sha256").digest()[:16]):
+❯❯ genesis.git git:(main)git grep -h -E '^SALT|^ROUNDS|sha256\(.*nonce' HEAD -- '*.py'
+SALT = b"genesis/techcom"
+ROUNDS = 200_000
+        out += hashlib.sha256(enc + nonce + ctr.to_bytes(4, "big")).digest()
+❯❯ genesis.git git:(main)python3 -I -B -q
+>>> import subprocess, re, datetime, hashlib, hmac
+>>> git = lambda *args: subprocess.check_output(['git', *args], text=True)
+>>> config = git('grep', '-h', 'DAY_ZERO =', 'HEAD', '--', '*.py')
+>>> date = datetime.date.fromisoformat(re.search(r'\d{4}-\d\d-\d\d', config)[0])
+>>> date.strftime('%d%m%Y')
+'29081997'
+>>> env = git('show','7932ddb:.env')
+>>> blob = bytes.fromhex(re.search('TECHCOM_RELEASE_KEY=sealed:([0-9a-f]+)', env)[1])
+>>> nonce, ct, tag = blob[:12], blob[12:-16], blob[-16:]
+>>> len(nonce), len(ct), len(tag)
+(12, 33, 16)
+>>> password = date.strftime('%d%m%Y').encode()
+>>> key = hashlib.pbkdf2_hmac('sha256', password, b'genesis/techcom', 200000, 64)
+>>> expected = hmac.digest(key[32:], nonce + ct, 'sha256')[:16]
+>>> hmac.compare_digest(expected, tag)
+True
+>>> block = lambda i: hashlib.sha256(key[:32] + nonce + i.to_bytes(4,'big')).digest()
+>>> stream = b''.join(block(i) for i in range((len(ct)+31)//32))
+>>> message = bytes(x ^ y for x,y in zip(ct,stream))
+>>> print(message.decode())
+Shaastra{end.of.the.world.secret}
+>>> exit()
+❯❯ genesis.git git:(main)
+

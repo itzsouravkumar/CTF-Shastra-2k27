@@ -1,0 +1,37 @@
+Run (fresh execution) | 2026-12-18 15:54:58 UTC
+>>> from ctaes import sbox
+>>> hex(sbox(0))
+'0x63'
+>>> all(sbox(x ^ 1) == sbox(x) ^ sbox(1) ^ sbox(0) for x in range(256))
+True
+>>> open('memo.txt','rb').read(16)
+b'MEMO // Shaastra'
+>>> open('memo.txt.enc','rb').read(16).hex()
+'d63afbe62f5813125ad0562056215e06'
+>>> exit()
+❯❯ Constant Time git:(main)sed -n '46,59p' solve_ctaes.py
+def enc_with_key(key_bytes):
+    return encrypt_block(P0, expand_key(key_bytes))
+
+
+# g(K) = Enc_K(P0) is affine: g(K) = M*K ^ g(0)
+b0 = block_to_bits(enc_with_key(bytes(16)))
+# columns of M: M*e_j = g(e_j) ^ g(0)
+M_cols = []
+for j in range(128):
+    key = bytearray(16)
+    key[j // 8] |= 1 << (7 - (j % 8))
+    M_cols.append(xor_bits(block_to_bits(enc_with_key(bytes(key))), b0))
+
+rhs = xor_bits(block_to_bits(C0), b0)
+❯❯ Constant Time git:(main)sed -n '61,68p' solve_ctaes.py
+# Build augmented matrix rows over GF(2): row i holds (M_i,: , rhs_i)
+rows = []
+for i in range(128):
+    mask = 0
+    for j in range(128):
+        if M_cols[j][i]:
+            mask |= 1 << (127 - j)
+    rows.append([mask, rhs[i]])
+❯❯ Constant Time git:(main)
+
